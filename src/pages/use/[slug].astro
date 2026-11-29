@@ -91,7 +91,7 @@ const webPageSchema = {
 ---
 
 <Layout
-  title={`${page.title}｜1分ツール`}
+  title={`${page.seoTitle || page.title}｜1分ツール`}
   description={seoDescription}
   structuredData={[webPageSchema, breadcrumbSchema, faqSchema]}
 >
