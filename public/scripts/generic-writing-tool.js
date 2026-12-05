@@ -562,6 +562,11 @@ function rewriteOriginal(incoming, detail) {
       .replaceAll("教えてください", "お知らせいただけますでしょうか")
       .replaceAll("送ってください", "お送りいただけますでしょうか")
       .replaceAll("やってください", "ご対応いただけますでしょうか")
+      // Leave compound verbs such as 再確認して and 見送って intact.
+      .replace(/(?<![\p{Script=Han}ご])ご?確認して(?=[。！？.!?]|$)/gu, "ご確認いただけますでしょうか")
+      .replace(/(?<!\p{Script=Han})返事して(?=[。！？.!?]|$)/gu, "ご返信いただけますでしょうか")
+      .replace(/(?<!\p{Script=Han})教えて(?=[。！？.!?]|$)/gu, "お知らせいただけますでしょうか")
+      .replace(/(?<!\p{Script=Han})送って(?=[。！？.!?]|$)/gu, "お送りいただけますでしょうか")
       .replaceAll("早く", "可能でしたら早めに")
       .replaceAll("できません", "対応が難しい状況です")
       .replaceAll("無理です", "今回は難しい状況です")
