@@ -262,8 +262,9 @@ function buildResult() {
 
   const deadline = extractDeadline(el.note.value);
   const sourceDeadlineKeys = extractDeadlines(source).map(deadlineComparisonKey);
+  const request = source.replace(/(?<![\p{Script=Han}ご])確認して(?= *(?:[。！？!?]|$))/gu, "確認してください");
   const softened =
-    el.target.value === "friend" ? softenCasual(source) : softenFormal(source);
+    el.target.value === "friend" ? softenCasual(request) : softenFormal(request);
   const hasSameDeadline =
     deadline && sourceDeadlineKeys.includes(deadlineComparisonKey(deadline));
   const core = cleanPunctuation(
