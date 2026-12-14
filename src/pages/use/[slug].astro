@@ -178,7 +178,7 @@ const webPageSchema = {
           {page.examples.map((example) => (
             <article class="example-card">
               <h3>{example.situation}</h3>
-              <p>{example.text}</p>
+              <p class="example-card__text">{example.text}</p>
               {example.point && <p class="example-card__point"><strong>使い分け:</strong> {example.point}</p>}
               <button
                 class="example-copy-button"
