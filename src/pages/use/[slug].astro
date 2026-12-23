@@ -14,6 +14,7 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props;
+const measureCopy = page.slug === "deadline-extension-request-examples";
 const siteUrl = SITE_URL;
 const pageUrl = new URL(`/use/${page.slug}/`, siteUrl).toString();
 const pageHeading = page.title.split("｜")[0];
@@ -157,13 +158,14 @@ const webPageSchema = {
               <h2 id="subject-lines">使いやすい件名例</h2>
               <p class="section__note">氏名、日付、会社名、対象名を自分の内容に置き換えてください。</p>
               <div class="subject-line-list">
-                {page.subjectLines.map((subject) => (
+                {page.subjectLines.map((subject, index) => (
                   <div class="subject-line-item">
                     <span>{subject}</span>
                     <button
                       class="example-copy-button"
                       type="button"
                       data-copy-text={subject}
+                      data-copy-metric={measureCopy ? `subject-${index + 1}` : undefined}
                       aria-label={`件名「${subject}」をコピー`}
                     >件名をコピー</button>
                   </div>
@@ -175,7 +177,7 @@ const webPageSchema = {
 
         <h2 id="examples">そのまま使える例文</h2>
         <div class="example-list">
-          {page.examples.map((example) => (
+          {page.examples.map((example, index) => (
             <article class="example-card">
               <h3>{example.situation}</h3>
               <p class="example-card__text">{example.text}</p>
@@ -184,6 +186,7 @@ const webPageSchema = {
                 class="example-copy-button"
                 type="button"
                 data-copy-text={example.text}
+                data-copy-metric={measureCopy ? `body-${index + 1}` : undefined}
                 aria-label={`${example.situation}の例文をコピー`}
               >文面をコピー</button>
             </article>
@@ -258,5 +261,5 @@ const webPageSchema = {
     </div>
   </main>
   <div id="toast" class="toast"></div>
-  <script is:inline src="/scripts/use-example-copy.js"></script>
+  <script is:inline src={measureCopy ? "/scripts/use-example-copy.js?v=20261223" : "/scripts/use-example-copy.js"}></script>
 </Layout>

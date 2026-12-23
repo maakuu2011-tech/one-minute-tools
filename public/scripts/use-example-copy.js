@@ -46,10 +46,22 @@ document.addEventListener("click", async (event) => {
   const button = event.target.closest(".example-copy-button");
   if (!button) return;
 
+  let copied = false;
   try {
-    const copied = await copyText(button.dataset.copyText || "");
-    showToast(copied ? "コピーしました" : "コピーできませんでした");
+    copied = await copyText(button.dataset.copyText || "");
   } catch {
-    showToast("コピーできませんでした");
+    // A failed clipboard operation still counts as a button press.
+  }
+  showToast(copied ? "コピーしました" : "コピーできませんでした");
+
+  const metric = button.dataset.copyMetric;
+  if (metric) {
+    fetch("/api/example-copy", {
+      method: "POST",
+      headers: { "X-Copy-Event": `${metric}:${copied ? 1 : 0}` },
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+    }).catch(() => {});
   }
 });
