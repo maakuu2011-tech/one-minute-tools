@@ -1,4 +1,4 @@
-const eventPattern = /^(subject-[1-3]|body-[1-4]):([01])$/;
+const eventPattern = /^(subject-[1-3]|body-[1-4]|line-new-year-friend|line-new-year-work):([01])$/;
 
 export function onRequestPost({ request, env }) {
   if (request.headers.get("Origin") !== new URL(request.url).origin) {
@@ -9,10 +9,15 @@ export function onRequestPost({ request, env }) {
   if (!event) return new Response(null, { status: 400 });
   if (!env.COPY_ANALYTICS) return new Response(null, { status: 503 });
 
+  const [, exampleId, copied] = event;
+  const page = exampleId.startsWith("line-")
+    ? "line-reply-examples"
+    : "deadline-extension-request-examples";
+
   env.COPY_ANALYTICS.writeDataPoint({
-    indexes: ["deadline-extension-request-examples"],
-    blobs: [event[1]],
-    doubles: [1, Number(event[2])],
+    indexes: [page],
+    blobs: [exampleId],
+    doubles: [1, Number(copied)],
   });
   return new Response(null, { status: 204 });
 }
