@@ -1355,20 +1355,27 @@ async function copyOutput() {
     requestAnimationFrame(() => requestAnimationFrame(resolve));
   });
 
+  let copied = false;
   try {
     await navigator.clipboard.writeText(text);
+    copied = true;
   } catch {
     const area = document.createElement("textarea");
     area.value = text;
     document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
+    try {
+      area.select();
+      copied = document.execCommand("copy");
+    } catch {
+      // The browser can block the fallback too.
+    } finally {
+      area.remove();
+    }
   } finally {
     copyButton.textContent = originalLabel;
     copyButton.disabled = false;
   }
-  showToast("コピーしました");
+  showToast(copied ? "コピーしました" : "コピーできませんでした。文面を選択してコピーしてください");
 }
 
 document.querySelectorAll(".segmented").forEach((group) => {
