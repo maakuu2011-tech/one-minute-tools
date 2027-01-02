@@ -1,4 +1,4 @@
-const eventPattern = /^(subject-[1-3]|body-[1-4]|line-new-year-friend|line-new-year-work):([01])$/;
+const eventPattern = /^(subject-[1-3]|body-[1-5]|line-new-year-friend|line-new-year-work):([01])$/;
 
 export function onRequestPost({ request, env }) {
   if (request.headers.get("Origin") !== new URL(request.url).origin) {

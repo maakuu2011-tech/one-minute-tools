@@ -15,6 +15,7 @@ export function getStaticPaths() {
 
 const { page } = Astro.props;
 const measureCopy = page.slug === "deadline-extension-request-examples";
+const situationLinks = page.examples.filter((example) => example.anchor && example.jumpLabel);
 const hasCopyMetrics = measureCopy || page.examples.some((example) => example.copyMetric);
 const siteUrl = SITE_URL;
 const pageUrl = new URL(`/use/${page.slug}/`, siteUrl).toString();
@@ -114,6 +115,13 @@ const webPageSchema = {
         <p>{page.lead}</p>
       </section>
 
+      {situationLinks.length > 0 && (
+        <nav class="use-page-nav use-page-nav--situations" aria-label="状況別の例文">
+          <strong>状況から選ぶ</strong>
+          {situationLinks.map((example) => <a href={`#${example.anchor}`}>{example.jumpLabel}</a>)}
+        </nav>
+      )}
+
       <MascotGuide
         title="このページの使い方"
         message="例文をそのまま使ってもいいし、近いツールを開いて自分の状況に合わせて作り直してもOKです。"
@@ -179,7 +187,7 @@ const webPageSchema = {
         <h2 id="examples">そのまま使える例文</h2>
         <div class="example-list">
           {page.examples.map((example, index) => (
-            <article class="example-card" id={example.copyMetric}>
+            <article class="example-card" id={example.anchor || example.copyMetric}>
               <h3>{example.situation}</h3>
               <p class="example-card__text">{example.text}</p>
               {example.point && <p class="example-card__point"><strong>使い分け:</strong> {example.point}</p>}
